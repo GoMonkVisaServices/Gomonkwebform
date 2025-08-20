@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GoMonk Visa Services</title>
+<style>
+  :root{
+    --brand:#0e2a6b;
+    --brand-2:#1e88e5;
+    --accent:#22c55e;
+    --bg1:#0f172a;
+    --bg2:#1e293b;
+    --text:#0b1220;
+    --light:#ffffff;
+  }
+
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;scroll-behavior:smooth;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;color:#1f2937;background:linear-gradient(120deg,#eef2ff,#f0fdfa)}
+  a{text-decoration:none;color:inherit}
+
+  /* ===== Header (sticky) ===== */
+  header{
+    position:sticky; top:0; z-index:1000;
+    backdrop-filter:saturate(140%) blur(10px);
+    background:rgba(255,255,255,0.75);
+    border-bottom:1px solid rgba(0,0,0,0.06);
+  }
+  .navwrap{max-width:1200px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand img{height:40px;width:40px;object-fit:contain;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,0.08)}
+  .brand h1{font-size:18px;color:var(--brand);margin:0;letter-spacing:.3px;font-weight:800}
+  nav ul{list-style:none;display:flex;gap:18px;margin:0;padding:0}
+  nav a{padding:8px 12px;border-radius:10px;font-weight:600;color:#111827;transition:.25s}
+  nav a:hover{background:#e0f2fe;color:#0c4a6e;transform:translateY(-1px)}
+
+  /* ===== Hero ===== */
+  .hero{
+    position:relative; overflow:hidden;
+    padding:90px 18px 70px; text-align:center;
+    background:radial-gradient(1200px 600px at 10% -10%, #dbeafe 0%, transparent 60%),
+               radial-gradient(1000px 500px at 110% 10%, #fce7f3 0%, transparent 60%),
+               linear-gradient(135deg,#e0f2fe 0%, #f0fdfa 100%);
+  }
+  .hero .container{max-width:1100px;margin:0 auto}
+  .hero h2{font-size:28px;margin:0;color:#0b2a5b;animation:fadeInDown .9s both}
+  .hero p.sub{font-size:18px;margin:14px 0;color:#0b2a5bcc;animation:fadeIn .9s .15s both}
+  .hero h3{font-size:22px;margin:8px 0 22px;color:#0b2a5b;animation:fadeIn .9s .25s both}
+  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{cursor:pointer;border:none;border-radius:12px;padding:12px 18px;font-weight:700;transition:.25s}
+  .btn-primary{background:linear-gradient(135deg,#2563eb,#22d3ee); color:white; box-shadow:0 12px 30px rgba(37,99,235,.25)}
+  .btn-secondary{background:linear-gradient(135deg,#10b981,#84cc16); color:white; box-shadow:0 12px 30px rgba(16,185,129,.25)}
+  .btn:hover{transform:translateY(-2px);filter:brightness(1.03)}
+
+  /* Floating blobs */
+  .blob{position:absolute;opacity:.35;filter:blur(30px);animation:float 18s ease-in-out infinite}
+  .b1{width:320px;height:320px;background:#a5b4fc;left:6%;top:10%}
+  .b2{width:380px;height:380px;background:#93c5fd;right:8%;top:20%;animation-duration:22s}
+  .b3{width:280px;height:280px;background:#f9a8d4;left:45%;top:-6%;animation-duration:26s}
+
+  /* ===== Sections ===== */
+  section{padding:70px 18px}
+  .container{max-width:1100px;margin:0 auto}
+  .card{background:#ffffff;border-radius:18px;box-shadow:0 10px 30px rgba(2,6,23,0.06);padding:24px}
+
+  /* ===== Assistance Tabs ===== */
+  #assist{scroll-margin-top:80px}
+  .tabs{display:flex;gap:10px;justify-content:center;margin-bottom:18px;flex-wrap:wrap}
+  .tabbtn{padding:10px 14px;border:none;border-radius:999px;font-weight:700;cursor:pointer;background:#e2e8f0}
+  .tabbtn.active{background:linear-gradient(135deg,#2563eb,#22d3ee);color:#fff}
+  .formsWrap{display:grid;grid-template-columns:1fr;gap:20px}
+  form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  form .row-1{grid-template-columns:1fr}
+  label{display:block;text-align:left;font-size:13px;font-weight:700;color:#0b2a5b;margin:6px 2px}
+  input,select,textarea{width:100%;padding:11px;border:1px solid #e5e7eb;border-radius:10px;background:#f8fafc}
+  textarea{min-height:90px;resize:vertical}
+  .hint{font-size:12px;color:#475569;text-align:left;margin-top:6px}
+  .agree{display:flex;align-items:flrx-left;gap:8px;text-align:left;margin:8px 0}
+  .checkbox-group {display: flex;align-items: center;gap: 2px;margin: 7px 0;}
+  .checkbox-group input[type="checkbox"] {margin: 0;}
+  .checkbox-group label {font-size: 14px;color: #0b2a5b;cursor: pointer;line-height: 1.5;text-align: left;}
+  .checkbox-group .privacy-text {font-size: 12px;color: #555;font-style: italic;}
+  .submitRow{display:flex;gap:10px;justify-content:flex-end;margin-top:10px}
+  .btn-send{background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;border:none;border-radius:12px;padding:12px 18px;    font-weight:800;cursor:pointer}
+  .btn-send[disabled]{opacity:.6;cursor:not-allowed}
+
+
+  /* ===== Services (image left, text right) ===== */
+  .services-wrapper {display: flex;align-items: stretch;gap: 30px;margin: 40px 0;}
+  .services-image img {width:300px;height:auto;border-radius: 12px;}
+  .services-container {display: flex;flex-direction: column;justify-content: space-between;flex: 1;gap: 20px;}
+  .service-box {background: #fff;border-radius: 12px;padding: 15px 20px;box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);}
+  .service-box h4 {margin: 0 0 8px 0;color: #0d2d66;font-weight: bold;}
+  .service-box p {margin: 0;color: #444;}
+
+  /* Responsive Design (Mobile) */
+  @media (max-width: 768px) {.services-wrapper {flex-direction: column;}.services-image img {height: auto;}}
+
+  /* ===== About / Contact ===== */
+  .twoCol{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .contactGrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;justify-items:center}
+  .big{font-size:18px;font-weight:800;color:#0b2a5b}
+
+  /* ===== Footer ===== */
+  footer{background:#0b2a5b;color:#e2e8f0;text-align:center;padding:30px;margin-top:40px}
+  footer .sub{opacity:.8}
+
+  /* ===== Popups ===== */
+  .overlay{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:center;justify-content:center;z-index:2000}
+  .modal{background:#ffffff;border-radius:20px;max-width:560px;width:92%;padding:24px 20px;box-shadow:0 30px 80px rgba(2,6,23,.25);text-align:center}
+  .modal h3{margin:10px 0 6px;color:#0b2a5b}
+  .closeBtn{margin-top:12px;padding:10px 18px;border:none;border-radius:12px;background:#0ea5e9;color:#fff;font-weight:800;cursor:pointer}
+
+  /* Success tick */
+  .tick{width:66px;height:66px;border-radius:50%;margin:0 auto 10px;background:rgba(34,197,94,.12);display:grid;place-items:center}
+  .tick svg{width:36px;height:36px;stroke:var(--accent);stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round;animation:dash .8s ease forwards}
+  @keyframes dash{from{stroke-dasharray:0 100}to{stroke-dasharray:100 0}}
+
+  /* Animations */
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(18px)}}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @keyframes fadeInDown{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+
+  /* Responsive */
+  @media (max-width: 900px){
+    #services .grid{grid-template-columns:1fr}
+    form .row{grid-template-columns:1fr}
+    .twoCol{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- ====== Header ====== -->
+<header>
+  <div class="navwrap">
+    <div class="Brand"; style="padding: 10px">
+      <img src="https://lh6.googleusercontent.com/4y-PNDW9_E8OfJgCfbzU9TEgsMRO3f79trLzaxXikOE-EzelMKeRXxQPC710ZdWKXw7c_jyrY6Nt2VejmRI4-EM" alt="Company Logo" style="width:150px; height:auto;">
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Our Services</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ====== Hero ====== -->
+<section class="hero" id="home">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="container">
+    <h2>Welcome to GOMONK VISA SERVICES</h2>
+    <p class="sub">Expert Visa Assistance for Schengen, UK, Australia &amp; E-Visa</p>
+    <h3>Tourism | Family Visit | Business Visas – handled with care and expertise.</h3>
+    <div class="cta">
+      <button class="btn btn-primary" onclick="openAssist('visa')">Get the Visa Assistance</button>
+      <button class="btn btn-secondary" onclick="openAssist('passport')">Get the Passport Assistance</button>
+    </div>
+  </div>
+</section>
+
+<!-- ====== Assistance (Tabbed Forms) ====== -->
+<section id="assist">
+  <div class="container">
+    <div class="card" style="animation:fadeIn .6s both">
+      <div class="tabs">
+        <button id="tab-visa" class="tabbtn active" onclick="switchTab('visa')">Visa Assistance</button>
+      </div>
+
+      <!-- ===== Visa Form ===== -->
+      <form id="form-visa" onsubmit="handleVisaSubmit(event)" autocomplete="on">
+        <h3 style="text-align:center;margin:0 0 8px;color:#0b2a5b">Fill the form to get the Assistance</h3>
+        <div class="row">
+          <div>
+            <label for="v_email">Email</label>
+            <input id="v_email" type="email" required placeholder="name@email.com">
+          </div>
+          <div>
+            <label for="v_name">Name</label>
+            <input id="v_name" type="text" required placeholder="Full name">
+          </div>
+          <div>
+            <label for="v_country">Visiting Country</label>
+            <input id="v_country" type="text" required placeholder="e.g., Germany">
+          </div>
+          <div>
+            <label for="v_applicants">No. of Applicants</label>
+            <input id="v_applicants" type="number" min="1" required placeholder="1">
+          </div>
+          <div>
+            <label for="v_date">Travel Date (dd-mm-yyyy)</label>
+            <input id="v_date" type="date" required>
+          </div>
+          <div>
+            <label for="v_type">Visa Type</label>
+            <select id="v_type" required>
+              <option value="" selected disabled>-- Select --</option>
+              <option>Tourist</option>
+              <option>Business</option>
+              <option>Family</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="row-1">
+            <label for="v_contact">Contact No.</label>
+            <input id="v_contact" type="tel" required placeholder="+91 XXXXX XXXXX">
+          </div>
+        </div>
+
+        <!-- ✅ Consent Section for Visa Assistance -->
+
+        <div class="checkbox-group">
+          <input type="checkbox" id="agree" name="agree" required>
+          <label for="agree">
+            I agree to receive updates and visa assistance information from GOMONK VISA SERVICES. I understand that the approval and processing of my application are entirely subject to the rules, regulations, and discretion of the respective Embassy/Consulate, and that GoMonk Visa Services does not influence or guarantee the outcome.
+            </div>
+            <br> <br>
+          </label>
+            <span class="privacy-text"> 
+              We respect your privacy. Your details will only be used to assist with your passport request. For more details, review our <a href="#">Privacy Policy</a>. 
+            </span> 
+          </label>
+        </div>
+    
+          <div class="submitRow">
+          <button id="btnVisa" class="btn-send" type="submit">Submit</button>
+        </div>
+      </form>
+    </div> 
+  </div> 
+</section>
+
+
+<section id="assist">
+  <div class="container">
+    <div class="card" style="animation:fadeIn .6s both">
+      <div class="tabs">
+        <button id="tab-passport" class="tabbtn active" onclick="switchTab('passport')">Passport Assistance</button>
+      </div>    
+
+        <!-- ===== Passport Form ===== -->
+       <form id="form-passport" onsubmit="handlePassportSubmit(event)" style="display:none" autocomplete="on">
+        <h3 style="text-align:center;margin:0 0 8px;color:#0b2a5b"> Fill the form to get the Assistance
+        </h3> <details class="card" style="margin:16px 0">
+          <summary class="big">Personal Details</summary>
+          <div>
+            <label for="p_email">Email</label>
+            <input id="p_email" type="email" required placeholder="name@email.com">
+          </div>
+          <div>
+            <label for="p_type">Passport Type</label>
+            <select id="p_type" required>
+              <option value="" selected disabled>-- Select --</option>
+              <option>Fresh Issue</option>
+              <option>Re-Issue / Renewal</option>
+              <option>Tatkaal</option>
+            </select>
+          </div>
+          <div>
+            <label for="p_name">Name</label>
+            <input id="p_name" type="text" required placeholder="Full name">
+          </div>
+          <div>
+            <label for="p_dob">Date of Birth (dd-mm-yyyy)</label>
+            <input id="p_dob" type="date" required>
+          </div>
+          <div>
+            <label for="p_gender">Gender</label>
+            <select id="p_gender" required>
+              <option>Male</option>
+              <option>Female</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div>
+            <label for="p_father">Father's Full Name</label>
+            <input id="p_father" type="text" required>
+          </div>
+          <div>
+            <label for="p_mother">Mother's Full Name</label>
+            <input id="p_mother" type="text" required>
+          </div>
+          <div>
+            <label for="p_marital">Marital Status</label>
+            <select id="p_marital" required>
+              <option>Single</option>
+              <option>Married</option>
+              <option>Divorced</option>
+              <option>Widowed</option>
+            </select>
+          </div>
+          <div class="row-1">
+            <label for="p_mobile">Mobile Number</label>
+            <input id="p_mobile" type="tel" required placeholder="+91 XXXXX XXXXX">
+          </div>
+        </details>
+
+        <details class="card" style="margin:16px 0">
+          <summary class="big">Address Details</summary>
+          <div class="row" style="margin-top:10px">
+            <div class="row-1">
+              <label for="p_present">Present Residential Address</label>
+              <textarea id="p_present" required></textarea>
+            </div>
+            <div class="row-1">
+              <label for="p_permanent">Permanent Address</label>
+              <textarea id="p_permanent" required></textarea>
+            </div>
+          </div>
+        </details>
+
+        <details class="card" style="margin:16px 0">
+          <summary class="big">Consent &amp; Declaration</summary>
+          <div style="text-align:left;color:#0b2a5b;margin-top:8px">
+            <!-- ✅ Consent & Declaration for Passport Assistance -->
+          <h3>Policy & Disclaimer</h3>
+          <p><strong>Policy:</strong></p>
+          <ul>
+            <li>This form is intended only for collecting applicants details and documents required for the Passport application process.</li>
+            <li>Information provided here will be used solely for the purpose of assisting in passport application form filling and guidance.</li>
+            <li>All personal data will be treated as confidential and will not be shared with any third party, except as required for passport application processing.</li>
+            <li>Submission of this form does not guarantee passport issuance. The final decision rests entirely with the Government of India/Ministry of External Affairs /Passport Seva Authorities.</li>
+          </ul>
+
+          <p><strong>Disclaimer:</strong></p>
+          <ul>
+            <li>GoMonk Visa Services is an independent consultancy and is not affiliated with the Ministry of External Affairs, Passport Seva, or any government body.</li>
+            <li>Applicants are solely responsible for providing authentic, accurate, and valid documents. Any false, misleading, or incomplete information may result in rejection or delay of the application by passport authorities.</li>
+            <li>GoMonk Visa Services will not be liable for any delays, rejections, or consequences arising from PSK and Government procedures, nor for any indirect losses or inconvenience resulting from passport application outcome.</li>
+          </ul>
+
+          <!-- ✅ Declaration Checkboxes -->
+
+        <div class="checkbox-group">
+          <input type="checkbox" id="agree" name="agree" required>
+          <label for="agree">
+            I agree to receive updates and passport assistance information from GOMONK VISA SERVICES. I confirm that all information provided is true and correct to the best of my knowledge, and I have read, understood, and agree to the Policy & Disclaimer of GoMonk Visa Services.
+            </div>
+            <br> <br>
+          </label>
+            <span class="privacy-text"> 
+              We respect your privacy. Your details will only be used to assist with your passport request. For more details, review our <a href="#">Privacy Policy</a>. 
+            </span> 
+          </label>
+        </div>
+      </details>
+      
+        <div class="submitRow">
+          <button id="btnPassport" class="btn-send" type="submit">Submit</button>
+        </div>
+      </form>
+    </div> 
+  </div> 
+</section>
+
+
+<!-- ====== Our Services ====== -->
+<section id="services">
+  <div class="container">
+    <h2 style="color:#0b2a5b;margin-top:0">Our Services</h2>
+    <!-- ===== Services Section Start ===== -->
+      <div class="services-wrapper">
+        
+        <!-- Left Side Image -->
+        <div class="services-image">
+          <img src="https://assets.mlcdn.com/images/v2/New/portrait-girl-laughing.webp" alt="Travel Assistance">
+        </div>
+
+        <!-- Right Side Services -->
+        <div class="services-container">
+          
+          <div class="service-box">
+            <h4>Personalized Consultation</h4>
+            <p>Tailored services to suit your travel needs</p>
+          </div>
+
+          <div class="service-box">
+            <h4>Guidance & Support</h4>
+            <p>Step-by-step assistance for a stress-free experience</p>
+          </div>
+
+          <div class="service-box">
+            <h4>Appointment Booking</h4>
+            <p>Support with scheduling visa appointments at Embassy/Consulates</p>
+          </div>
+
+          <div class="service-box">
+            <h4>Passport Assistance</h4>
+            <p>Guidance and support for new passport applications, renewals, and related documentation</p>
+          </div>
+
+        </div>
+      </div>
+<!-- ===== Services Section End ===== -->
+
+
+<!-- ====== About Us / Privacy / Disclaimer ====== -->
+<section id="about">
+  <div class="container">
+    <h2 style="color:#0b2a5b;margin-top:0">About Us</h2>
+    <div class="card" style="margin-bottom:18px;text-align:left">
+      GoMonk Visa Services is an independent freelance visa & passport consultancy dedicated to helping people with clear guidance and hassle-free application support. We provide personalized assistance with documentation, form filling, and process navigation — ensuring you save time and avoid confusion.
+    </div>
+
+    <div class="twoCol">
+      <div class="card" style="text-align:left">
+        <h3 style="margin:0 0 8px;color:#0b2a5b">Privacy Policy</h3>
+        GoMonk Visa Services respects your privacy. Any personal details you share with us, such as your name, contact information, travel details, or documents, will be used only for the purpose of providing visa & passport assistance and related consultation. We do not share or sell your information to third parties, except where required to process your visa application or comply with legal obligations. As an independent freelancer, I ensure that your data remains confidential and is handled responsibly.
+      </div>
+      <div class="card" style="text-align:left">
+        <h3 style="margin:0 0 8px;color:#0b2a5b">Disclaimer</h3>
+        GoMonk Visa Services is an independent freelance visa consultancy and is not affiliated with any Government authority, PSK,Embassy, or consulate.Approval or rejection is entirely at the discretion of the respective authorities, and we cannot influence their decision. Our role is limited to providing guidance, documentation support, and assistance with application processes. We do not guarantee approval of any application. By using our services, you acknowledge that all final decisions rest solely with the respective authorities.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== Contact ====== -->
+<section id="contact">
+  <div class="container">
+    <h2 style="color:#0b2a5b;margin-top:0">Contact Us</h2>
+    <div class="card">
+      <div class="contactGrid">
+        <div>
+          <div class="big">Email</div>
+          <div>gomonkvisas@gmail.com / info.gomonkvisas@gmail.com</div>
+          </div>
+        <div>
+          <div class="big">Phone</div>
+          <div>+91 9324431316 / +91 9136759835</div>
+        </div>
+      </div>
+
+
+      <div style="text-align:center;margin-top:16px">
+        <a id="instaLink" href="#" target="_blank" title="Instagram" style="display:inline-flex;align-items:center;gap:15px;padding:10px 14px;border-radius:12px;background:#fdf2f8">
+          <!-- Instagram icon (inline SVG) -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="#c026d3" stroke-width="2"/><circle cx="12" cy="12" r="3.5" stroke="#c026d3" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1" fill="#c026d3"/></svg>
+          <span>Follow us on Instagram</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== Footer ====== -->
+<footer>
+  <div class="container">
+    <div class="big" style="color:#ffffff">GOMONK VISA SERVICES</div>
+    <div class="sub">"Independent Visa Consultant"</div>
+  </div>
+</footer>
+
+<!-- ====== Welcome Popup ====== -->
+<div id="welcomePopup" class="overlay">
+  <div class="modal">
+    <h3>WELCOME TO GOMONK VISA SERVICES</h3>
+    <div style="color:#475569">Turning your travel dreams into reality with expert visa guidance.</div>
+    <button class="closeBtn" onclick="closeWelcome()">Got it</button>
+  </div>
+</div>
+
+<!-- ====== Success Popup ====== -->
+<div id="successPopup" class="overlay">
+  <div class="modal">
+    <div class="tick">
+      <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+    </div>
+    <h3 id="successTitle">Submitted!</h3>
+    <div id="successMsg" style="color:#475569">Thank you. Your form has been submitted successfully.</div>
+    <button class="closeBtn" onclick="closeSuccess()">OK</button>
+  </div>
+</div>
+
+<script>
+  /** ====== Replace these with your real links ====== **/
+  const INSTAGRAM_URL = 'https://www.instagram.com/gm.visas?igsh=Zjh2MDBvdmlyM29o'; // <- yahan apna Insta link
+
+  document.getElementById('instaLink').href = INSTAGRAM_URL;
+
+  /** Welcome popup on load */
+  window.addEventListener('load', () => {
+    setTimeout(()=> document.getElementById('welcomePopup').style.display='flex', 500);
+    // hash deep-links: #assist/visa or #assist/passport
+    if (location.hash.startsWith('#assist')) {
+      const part = location.hash.split('/')[1] || 'visa';
+      openAssist(part);
+    }
+  });
+  function closeWelcome(){ document.getElementById('welcomePopup').style.display='none'; }
+
+  /** Tabs + Open handlers */
+  function openAssist(type){ document.getElementById('assist').scrollIntoView({behavior:'smooth'}); switchTab(type); }
+  function switchTab(type){
+    const isVisa = type === 'visa';
+    document.getElementById('tab-visa').classList.toggle('active', isVisa);
+    document.getElementById('tab-passport').classList.toggle('active', !isVisa);
+    document.getElementById('form-visa').style.display = isVisa ? 'block':'none';
+    document.getElementById('form-passport').style.display = isVisa ? 'none':'block';
+    history.replaceState(null,'',`#assist/${type}`);
+  }
+
+  /** Success popup */
+  function showSuccess(message){
+    document.getElementById('successMsg').textContent = message || 'Submitted successfully.';
+    document.getElementById('successTitle').textContent = 'Thank you!';
+    document.getElementById('successPopup').style.display='flex';
+  }
+  function closeSuccess(){
+    document.getElementById('successPopup').style.display='none';
+    document.getElementById('home').scrollIntoView({behavior:'smooth'});
+  }
+
+  /** Helpers */
+  function setLoading(btn, loading){
+    if (!btn) return;
+    btn.disabled = !!loading;
+    btn.textContent = loading ? 'Submitting...' : 'Submit';
+  }
+
+  /** ====== Submit: Visa ====== **/
+  function handleVisaSubmit(e){
+    e.preventDefault();
+    const form = e.target;
+    if (!form.reportValidity()) return;
+
+    const payload = {
+      email: document.getElementById('v_email').value.trim(),
+      name: document.getElementById('v_name').value.trim(),
+      country: document.getElementById('v_country').value.trim(),
+      applicants: document.getElementById('v_applicants').value.trim(),
+      travelDate: document.getElementById('v_date').value,
+      visaType: document.getElementById('v_type').value,
+      contact: document.getElementById('v_contact').value.trim()
+    };
+    const btn = document.getElementById('btnVisa');
+    setLoading(btn, true);
+    google.script.run.withSuccessHandler(msg=>{
+      setLoading(btn, false);
+      form.reset();
+      showSuccess(msg);
+    }).withFailureHandler(err=>{
+      setLoading(btn, false);
+      alert('Something went wrong: ' + err.message);
+    }).saveVisaData(payload);
+  }
+
+  /** ====== Submit: Passport ====== **/
+  function handlePassportSubmit(e){
+    e.preventDefault();
+    const form = e.target;
+    if (!form.reportValidity()) return;
+
+    const payload = {
+      email: document.getElementById('p_email').value.trim(),
+      passportType: document.getElementById('p_type').value,
+      name: document.getElementById('p_name').value.trim(),
+      dob: document.getElementById('p_dob').value,
+      gender: document.getElementById('p_gender').value,
+      father: document.getElementById('p_father').value.trim(),
+      mother: document.getElementById('p_mother').value.trim(),
+      marital: document.getElementById('p_marital').value,
+      mobile: document.getElementById('p_mobile').value.trim(),
+      presentAddress: document.getElementById('p_present').value.trim(),
+      permanentAddress: document.getElementById('p_permanent').value.trim()
+    };
+    const btn = document.getElementById('btnPassport');
+    setLoading(btn, true);
+    google.script.run.withSuccessHandler(msg=>{
+      setLoading(btn, false);
+      form.reset();
+      showSuccess(msg);
+    }).withFailureHandler(err=>{
+      setLoading(btn, false);
+      alert('Something went wrong: ' + err.message);
+    }).savePassportData(payload);
+  }
+</script>
+</body>
+</html>
